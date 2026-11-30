@@ -5,7 +5,7 @@ model = Model()
 #model.createGraph()
 #print(model._grafo)
 
-collaborations = Dao.read_all_collaborations(model._dizionario_autori)
+#collaborations = Dao.read_all_collaborations(model._dizionario_autori)
 """for collaboration in collaborations:
     print(collaboration)"""
 
