@@ -20,4 +20,26 @@ class Controller:
 
 
     def handleConnectedComponent(self, e):
-        pass
+        if self._model._grafo is None:
+            self._view.alert("Devi prima creare il grafo!")
+            return
+
+        testo = self._view._txtAuthorId.value
+        try:
+            id_autore = int(testo)
+        except ValueError:
+            self._view.alert("Devi inserire un intero!")
+            return
+
+        if id_autore not in self._model._dizionario_autori:
+            self._view.alert("Devi inserire un id valido!")
+            return
+
+        nodo_sorgente = self._model._dizionario_autori[id_autore]
+
+        #albero = self._model.calcola_componente_connessa(nodo_sorgente)
+
+        #print(albero.nodes)
+
+        lista_nodi = self._model.visita_in_profondita_ricorsiva(nodo_sorgente)
+        print(lista_nodi)

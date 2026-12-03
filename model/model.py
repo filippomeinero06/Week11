@@ -98,3 +98,24 @@ class Model:
                         self._grafo.add_edge(a1, a2, peso=1)
 
         return self._grafo
+
+
+    def calcola_componente_connessa(self, nodo_sorgente):
+        albero = nx.dfs_tree(self._grafo, nodo_sorgente)
+        return albero
+
+
+    def visita_in_profondita_ricorsiva(self, nodo_sorgente):
+        visitati = set()    # Insieme che uso per tener traccia dei nodi già visitati
+        elenco_nodi = []    # Lista che terrà in ordine i nodi dell'albero di visita
+
+        def ricorsione(nodo):
+            visitati.add(nodo)  # Mi ricordo che ho visitato quel nodo
+            elenco_nodi.append(nodo)    # Aggiungo il nodo alla lista di nodi visitati in ordine
+            # Prendo tutti i vicini del nodo in questione
+            for vicino in self._grafo.neighbors(nodo):
+                if vicino not in visitati:  # Se il vicino non è già stato visitato
+                    ricorsione(vicino)  # Ricorro
+
+        ricorsione(nodo_sorgente) # Faccio partire la ricorsione
+        return elenco_nodi
