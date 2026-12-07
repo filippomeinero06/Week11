@@ -21,30 +21,34 @@ class Controller:
 
     def handleConnectedComponent(self, e):
         if self._model._grafo is None:
-            self._view.alert("Devi prima creare il grafo!")
+            self._view.alert("Devi prima creare il grafo!!!")
             return
 
         testo = self._view._txtAuthorId.value
         try:
             id_autore = int(testo)
-        except ValueError:
-            self._view.alert("Devi inserire un intero!")
+        except:
+            self._view.alert("Devi inserire un intero!!!")
             return
 
         if id_autore not in self._model._dizionario_autori:
-            self._view.alert("Devi inserire un id valido!")
+            self._view.alert("Devi inserire un id valido!!!")
             return
 
         nodo_sorgente = self._model._dizionario_autori[id_autore]
 
-        #albero = self._model.calcola_componente_connessa(nodo_sorgente)
+        # Usando la funzione del model che si appoggia a NetworkX
+        albero = self._model.calcola_componente_connessa(nodo_sorgente)
+        lista = albero.nodes
 
-        #print(albero.nodes)
+        # Usando la funzione del model che implemento in modo ricorsivo
+        lista = self._model.visita_in_profondita_ricorsiva(nodo_sorgente)
 
-        self._view._lst_result.controls.clear()
+        self._view._lst_result.controls.clear()  # Svuoto la lista
+        self._view._lst_result.controls.append(ft.Text(f"Numero di autori nella componente connessa: {len(lista)}"))
+        self._view._lst_result.controls.append(ft.Text(f"Autori:"))
 
-        lista_nodi = self._model.visita_in_profondita_ricorsiva(nodo_sorgente)
-        for nodo in lista_nodi:
-            self._view._lst_result.controls.append(ft.Text(f"{nodo}"))
+        for autore in lista:
+            self._view._lst_result.controls.append(ft.Text(f"{autore}"))
 
         self._view.update_page()
