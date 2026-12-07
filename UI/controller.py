@@ -41,5 +41,10 @@ class Controller:
 
         #print(albero.nodes)
 
+        self._view._lst_result.controls.clear()
+
         lista_nodi = self._model.visita_in_profondita_ricorsiva(nodo_sorgente)
-        print(lista_nodi)
+        for nodo in lista_nodi:
+            self._view._lst_result.controls.append(ft.Text(f"{nodo}"))
+
+        self._view.update_page()
